@@ -1,0 +1,23 @@
+ProjectBeats (Unity) – Core-first rhythm prototype (Unity 6.3 LTS)
+
+What’s included
+- Core engine (Unity-free): Assets/Scripts/Core/*
+- Unity runtime adapter: Assets/Scripts/UnityRuntime/*
+- One minimal scene stub: Assets/Scenes/Prototype.unity
+  If Unity complains about the scene, create a new empty scene and press Play:
+  AppBootstrap will auto-create the needed objects + UI.
+
+Audio loading
+- Supports URL loading via UnityWebRequest.
+- WebGL notes:
+  - URL loading may fail due to CORS and codec support.
+  - Prefer .ogg with proper CORS headers for WebGL.
+  - "YT stream import" is a placeholder hook; you’ll provide a stream URL your runtime can access.
+
+BPM requirement
+- This build requires BPM provided for chart generation. If BPM is missing/<=0, it shows:
+  "No BPM available for chart engine"
+
+Lane controls
+- Keyboard: W/A/S/D (lanes 0..3)
+- Touch/mouse: taps trigger the closest-in-time hittable note (no spatial selection in this core-first build).
